@@ -20,3 +20,7 @@ https://docs.directus.io/extensions/hooks.html
 También desde la sesión 2 interactuaremos con las mismas colecciones que tenemos desde la consola o la app misma, pero desde el código, para poder extenderlas con otros servicios de terceros, en este caso modelos de IA generativa
 
 https://docs.directus.io/extensions/services/accessing-items.html
+
+La documentación es más orientada a usar la base de los servicios, pero la lista de métodos disponibles para poder hacer operaciones con los datos es muy extensa, que la pueden ver en el siguiente archivo que revisaremos en detalle desde la sesión 2.
+
+https://github.com/directus/directus/blob/main/api/src/services/items.ts
