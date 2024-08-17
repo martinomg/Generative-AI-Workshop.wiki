@@ -20,6 +20,8 @@ Recuerden que esto va después de `{{url}}` que es su variable para denominar su
 `/items/mensajes?fields[]=id,mensaje&fields[]=date_created`: listar los mensajes con los campos id, mensaje y date_created. En este caso estoy usando una notación de array que soporta directus para su parámetro fields
 
 ## Sort
+Con sort pueden organizar los datos por cualquier campo que no sea un objeto, es decir prácticamente todos los campos de directus. Esto también es anidable, por lo que pueden colocar múltiples condiciones, una resolviéndose después de la otra como por ejemplo `sort=status,date_created`, en este caso primero ordenando por el estado similar y posterior por la fecha de creación. Esta es una operación cara en sql, así que debe ser usada con cautela.
+
 `/items/mensajes?sort=date_created`: mensajes organizados por date_created de forma ascendente, es decir de más antiguo a más reciente.
 `/items/mensajes?sort=-date_created`: mensajes organizados por date_created de forma descendente, es decir de más reciente a más antiguo.
 
