@@ -24,7 +24,7 @@ Recuerden que esto va después de `{{url}}` que es su variable para denominar su
 `/items/mensajes?sort=-date_created`: mensajes organizados por date_created de forma descendente, es decir de más reciente a más antiguo.
 
 ## Limit
-`/items/mensajes?sort=-date_created&limit=1`: mensajes orgnaizador por date_created de forma descentente y limitado a 1 registro. Es decir, el último mensaje registrado.
+`/items/mensajes?sort=-date_created&limit=1`: mensajes organizados por date_created de forma descentente y limitado a 1 registro. Es decir, el último mensaje registrado.
 
 ## Filter
 `/items/mensajes?sort=-date_created&limit=1&filter[user_created][email][_eq]=admin@example.com`: idem el anterior, pero filtrado por el usuario con el email igual a admin@example.com, es decir el último mensaje que creó el administrador
