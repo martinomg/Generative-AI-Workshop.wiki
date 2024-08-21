@@ -1,3 +1,0 @@
-El servicio gratuito para poder hacer consultas a IA generativa será el de **Google AI Studio** que permite usar sus diversos modelos de manera gratuita con un nivel bastante alto para generar algún tipo de prototipo.
-
-Tiene ciertamente algunas limitantes basadas en el tipo de respuestas que da Gemini, pero ciertamente se pueden hacer muchas cosas experimentales. Después verán que según la tarea que estén haciendo eligirán diferentes modelos, algunos por su costo, algunos porque son "suficientes" para la tarea que están haciendo.
