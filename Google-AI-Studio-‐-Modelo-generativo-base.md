@@ -7,3 +7,34 @@ Algunos modelos populares de otros vendors para apps:
 - claude-3-haiku: Más barato que 3.5 turbo pero más caro que 4o-mini, pero bueno para tareas generales
 - claude-3.5-sonnet: Muy bueno en casi todas las tareas que requieran retornar texto, y no tan caro como 4o. Para tareas de código ahora es el líder indiscutido.  
 - llama-3: varios modelos que son bastante buenos para conocimiento general y el costo es muy bajo. Lo pueden usar vía Amazon Bedrock. 
+
+## Documentaciones
+
+### Modelos disponibles
+https://ai.google.dev/gemini-api/docs/models/gemini?hl=es-419
+
+### Sólo texto de un mensaje - generar o hacer un zero-shot
+https://ai.google.dev/gemini-api/docs/get-started/tutorial?lang=rest&hl=es-419#text-only_input
+
+### Conversación de varios turnos (chat)
+https://ai.google.dev/gemini-api/docs/get-started/tutorial?lang=rest&hl=es-419#multi-turn_conversations_chat
+
+### System prompt
+https://ai.google.dev/gemini-api/docs/system-instructions?hl=es-419&lang=rest
+
+### Embeddings
+https://ai.google.dev/gemini-api/docs/embeddings?hl=es-419#curl
+
+### Json mode
+https://github.com/google-gemini/cookbook/blob/main/quickstarts/rest/JSON_mode_REST.ipynb
+
+### Obtener datos de modelo
+https://ai.google.dev/gemini-api/docs/get-started/tutorial?lang=rest&hl=es-419#get_model
+
+### Enumerar modelos
+https://ai.google.dev/gemini-api/docs/get-started/tutorial?lang=rest&hl=es-419#list_models_2
+
+### Trabajar con input de texto e imágenes
+Las imágenes las tienen que convertir en base64
+https://ai.google.dev/gemini-api/docs/get-started/tutorial?lang=rest&hl=es-419#text-and-image_input
+
