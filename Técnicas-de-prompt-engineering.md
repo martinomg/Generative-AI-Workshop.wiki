@@ -2,8 +2,7 @@ A continuación les dejo una serie de técnicas que se utilizan para prompt engi
 
 https://www.promptingguide.ai/techniques
 
-[Zero-shot Prompting](https://www.promptingguide.ai/techniques/zeroshot)
-
+* [Zero-shot Prompting](https://www.promptingguide.ai/techniques/zeroshot)
 * [Few-shot Prompting](https://www.promptingguide.ai/techniques/fewshot)
 * [Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
 * [Meta Prompting](https://www.promptingguide.ai/techniques/meta-prompting)
