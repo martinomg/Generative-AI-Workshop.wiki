@@ -4,9 +4,9 @@ Debido a su naturaleza incierta de resolución, este tipo de funciones son por d
 
 Esto lo explicaré a través de la ejecución normal de varias funciones encadenadas.
 
-Función 1
-Función 2
-Función 3
+1. Función 1
+2. Función 2
+3. Función 3
 
 Ejecución normal
 
@@ -22,9 +22,9 @@ Ejecución normal
 
 Con las promesas es un poco diferente:
 
-Función 1
-Función asíncrona 2
-Función 3
+1. Función 1
+2. Función asíncrona 2
+3. Función 3
 
 Ejecución con promesas
 * Función 1 se ejecuta
