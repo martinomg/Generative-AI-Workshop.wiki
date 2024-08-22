@@ -81,7 +81,7 @@ function funcionImpredecible(arr){
 ```
 Acá en simple lo que hace el código es decir, "usaré el array y le aplicaré una operación a cada objeto interno. Una vez que termine (nuestro ejercicio incierto de entre 100k y 2B) te daré el resultado"
 
-Ustedes después puedes hacer lo siguiente
+Ustedes después pueden hacer lo siguiente
 
 ```js
 // llamarla en su código
@@ -97,6 +97,35 @@ funcionImpredecible(arr).then(res => {
 })
 ```
 
+Si ustedes llamaran a la función sin estos métodos then catch y finally se ejecutará la función, pero si tienen error su aplicación les dará error porque no lo capturaron con catch. Acá tienen 2 opciones comunes, que dependen de su diseño
+
+Usan catch, y ven qué hacen con el error, si lo quieren ven en consola o si no. Un error en sí no para el código si es capturado así que sólo instanciando catch(e=>{}) es suficiente para que no pase nada.
+```js
+funcionQuePodriaFallar(argumento).catch(e=>{})
+```
+Capturan el error en su función y así se aseguran que nunca un error llega a su promesa. 
+```js
+function funcionQuePodriaFallar(arg) {
+  return new Promise((resolve, reject) => {
+    try {
+      // Algo que podría fallar
+      const resultado = algoFallable()
+      resolve(resultado);
+    } catch (e) {
+      // manejan el error como quieran
+      console.error("Error controlado:", error);
+
+      // Lo resuelven intencionalmente a la fuerza
+      resolve("valor por defecto");
+    }
+  });
+}
+funcionQuePodriaFallar(argumento)
+```
+
+Entonces en simple una función asíncrona es una función igual que una normal, siempre que la llamen correr, pero deben manejar cómo se resuelve y cómo interactúa con el resto de su código.
+
+
 ### Forma moderna
 La forma clásica de las promesa es un poco verbosa, no hace escribir then para gatillar el siguiente paso y si se imaginan un proceso con múltiples dependencias terminaría apilando muchos then como algo así
 
@@ -104,7 +133,7 @@ La forma clásica de las promesa es un poco verbosa, no hace escribir then para 
 f1.then(r1=>{
   f2.then(r2=>{
     f3.then(r3=>{
-      // y así sucesivamente
+      // y así sucesivamente dado que todos estos pasos necesitan del anterior
     })
   })
 })
