@@ -245,3 +245,9 @@ En este último caso esperamos a ambos resultados y si alguno falla lo notificam
 
 Este es un ejemplo simplificado ciertamente, dado que no muestra ni búsqueda de datos, ni manejo de errores para la ruta, entre otros.
 
+## Documentación oficial
+
+Pueden leer en mayor detalle de esto en la documentación de javascript
+
+https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise
+
