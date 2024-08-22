@@ -187,10 +187,44 @@ Las funciones asíncronas no son ni mejores ni peores que las funciones normales
 Si eligen ejecutar un proceso restrictivo y síncrono, deberán pagar la memoria que ese proceso esté ocupando y el proceso será lento.
 Si eligen ejecutar procesos de forma asíncrona, deberán pagar la memoria de todo lo que tengan esperando a ser eventualmente resuelto de forma dinámica, pero será extremadamente más rápido. 
 
-### Cuando elegirlos
+### Cuándo elegirlos
 
 Estos casos no están escritos en piedra, pero por ejemplo
 * Si hacen un endpoint para gatillar un proceso, síncrono les ayudaría a que el resultado de ese endpoint signifique que el proceso se terminó
 * Si hacen un endpoint para gatillar un proceso y el proceso es muy largo, asíncrono les ayudará a poner a andar el proceso y que el resultado del endpoint signifique que el proceso empezó
 * Si quieren cargar una página y necesitan esperar algunos datos a que estén disponibles para que cargue correctamente, usarían carga síncrona
 * Si quieren cargar algo complejo en una página, por ejemplo una respuesta de IA generativa, lo harían de forma asíncrona. De esta forma, gatillan de inmediato una animación que muestre que está cargando y posteriormente con .then() actualizan la respuesta
+
+
+## Ejemplos
+
+Por ejemplo si armáramos un endpoint que llame a una función que empiece un trabajo generativo pero que no nos dé el resultado esta sería la forma de hacerlo.
+
+Acá generar_con_gemini e integrar son funciones async, una supongamos de google y otra de la api. En este caso no es necesario esperarlas y lo único que queremos es en caso de error verlo en el terminal.
+```js
+const generar_texto_generativo = (text) =>{
+  generar_con_gemini(text).then(res=>{
+    integrar(res).catch(e=>{console.error(e)})
+  }).catch(e=>{console.error(e)})
+  return true
+}
+```
+
+Ahora bien si queremos ver la respuesta la forma sería bien diferente.
+```js
+const generar_texto_generativo = async(text) =>{
+  try {
+    const resultado = await generar_con_gemini(text)
+    await integrar(resultado)
+    return resultado
+  } catch (e) {
+    console.error('@generar_texto_generativo error', e)
+    return false
+  }
+}
+```
+
+En este último caso esperamos a ambos resultados y si alguno falla lo notificamos en la consola, además de retornar un valor falso. 
+
+Este es un ejemplo simplificado ciertamente, dado que no muestra ni búsqueda de datos, ni manejo de errores para la ruta, entre otros.
+
