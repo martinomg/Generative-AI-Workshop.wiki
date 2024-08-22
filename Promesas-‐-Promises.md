@@ -210,12 +210,14 @@ const generar_texto_generativo = (text) =>{
 }
 ```
 
-Ahora bien si queremos ver la respuesta la forma sería bien diferente.
+Ahora bien si queremos ver la respuesta la forma sería bien diferente. Les mostraré 2 versiones levemente diferentes.
+
+Versión 1: nos importa saber que la respuesta se integró
 ```js
 const generar_texto_generativo = async(text) =>{
   try {
     const resultado = await generar_con_gemini(text)
-    await integrar(resultado)
+    await integrar(resultado) // esperamos esto para estar seguros que se integró
     return resultado
   } catch (e) {
     console.error('@generar_texto_generativo error', e)
@@ -223,6 +225,21 @@ const generar_texto_generativo = async(text) =>{
   }
 }
 ```
+
+Versión 2: no nos importa saber si se integró, porque supongamos que es muy lento (tal vez hace muchos procesos para integrar algo)
+```js
+const generar_texto_generativo = async(text) =>{
+  try {
+    const resultado = await generar_con_gemini(text)
+    integrar(resultado).catch(e => { console.error('@generar_texto_generativo > integrar', e) }) // no esperamos pero nos damos info si falla
+    return resultado
+  } catch (e) {
+    console.error('@generar_texto_generativo', e)
+    return false
+  }
+}
+```
+
 
 En este último caso esperamos a ambos resultados y si alguno falla lo notificamos en la consola, además de retornar un valor falso. 
 
