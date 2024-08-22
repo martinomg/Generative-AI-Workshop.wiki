@@ -58,14 +58,15 @@ Node por defecto trata algunas cosas de forma asíncrona (con promesas):
 ### Forma antigua y primaria
 nodejs/javascript tienen una notación bien simple para hacer que una función devuelva una promesa
 
-Una función normal
+**Una función normal**
 ```js
 function funcionRapidaPredecible(a,b){
   return a + b
 }
 ```
 
-Una función que retorna una promesa. Supongamos que queremos aplicar algo a una base que podría ser entre 100.000 y 2 billones de elementos
+**Una función que retorna una promesa**
+Supongamos que queremos aplicar algo a una base que podría ser entre 100.000 y 2 billones de elementos
 ```js
 function funcionImpredecible(arr){
   return new Promise((resolve, reject) => {
