@@ -19,6 +19,31 @@ https://ai.google.dev/gemini-api/docs/get-started/tutorial?lang=rest&hl=es-419#t
 ### Conversación de varios turnos (chat)
 https://ai.google.dev/gemini-api/docs/get-started/tutorial?lang=rest&hl=es-419#multi-turn_conversations_chat
 
+```js
+const mejores3candidatos = []
+const payload = {
+  "system_instruction": {
+    "parts":
+      { 
+        "text": `
+          Eres un agente que responde preguntas de turismo utilizando una base de referencia de destinos que te interesa recomendar.
+          En base a la consulta del usuario se han encontrado las siguientes coincidencias:
+          ${JSON.stringify(mejores3candidatos)}
+      }
+  },
+  "contents":[
+    {
+      "parts":[
+        {
+          "text":mensaje
+        }
+      ]
+    }
+  ]
+}
+const {data} = await axios.post(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${nuestro_key}`, payload)
+const respuesta_gemini = data.candidates[0].content.parts[0].text
+```
 
 ### System prompt
 https://ai.google.dev/gemini-api/docs/system-instructions?hl=es-419&lang=rest
