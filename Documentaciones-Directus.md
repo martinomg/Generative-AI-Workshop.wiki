@@ -22,6 +22,40 @@ Desde la sesión 2 utiliaremos código para interactuar con los hooks de directu
 
 https://docs.directus.io/extensions/hooks.html
 
+```js
+export default ({ filter, action, schedule }, context) => {
+  // Cronjob cada 3 segundos
+  schedule('*/3 * * * * *', async()=> {})
+
+  // Hook al crear un elemento de la colección objetivo mensajes
+  action('mensajes.items.create', (e) => {
+		const {event,payload,key,collection} = e
+		const {meta,request,response,code} = payload
+  })
+}
+```
+
+## Endpoints
+Los endpoints son puntos de entrada personalizados
+
+https://docs.directus.io/extensions/endpoints.html
+```js
+export default (router, context) => {
+    router.get('/', (req, res) => {
+        return res.json({
+            id: 'hola'
+        })
+    });
+
+
+    router.post('/generate-mensaje-response', async(req, res) => {
+        const {body} = req
+        const cuerpo = body
+        return res.json(true)
+    });
+}
+```
+
 ## Servicios de items
 También desde la sesión 2 interactuaremos con las mismas colecciones que tenemos desde la consola o la app misma, pero desde el código, para poder extenderlas con otros servicios de terceros, en este caso modelos de IA generativa
 
