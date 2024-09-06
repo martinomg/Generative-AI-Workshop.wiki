@@ -41,7 +41,8 @@ const payload = {
     }
   ]
 }
-const {data} = await axios.post(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${nuestro_key}`, payload)
+
+const {data} = await axios.post(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${nuestro_key}`,payload)
 const respuesta_gemini = data.candidates[0].content.parts[0].text
 ```
 
