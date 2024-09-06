@@ -25,6 +25,22 @@ https://ai.google.dev/gemini-api/docs/system-instructions?hl=es-419&lang=rest
 ### Embeddings
 https://ai.google.dev/gemini-api/docs/embeddings?hl=es-419#curl
 
+```js
+const url_embedding_gemini = `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=${key_gemini}`
+const nuestrabusqueda = "Algún texto para vectorizar" 
+const {data} = await axios.post(url_embedding_gemini, {
+  "model": "models/text-embedding-004",
+  "content": {
+    "parts":[
+       {
+         "text": nuestrabusqueda
+       }
+    ]
+  }
+})
+const vector = data.embedding.values
+```
+
 ### Json mode
 https://github.com/google-gemini/cookbook/blob/main/quickstarts/rest/JSON_mode_REST.ipynb
 
