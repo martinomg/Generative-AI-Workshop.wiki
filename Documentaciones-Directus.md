@@ -61,6 +61,17 @@ También desde la sesión 2 interactuaremos con las mismas colecciones que tenem
 
 https://docs.directus.io/extensions/services/accessing-items.html
 
+
+```js
+        // Inicializar el servicio mensajes
+        const { services, getSchema } = context
+        const { ItemsService } = services
+        const schema = await getSchema()
+        const MensajesService = new ItemsService('mensajes', {
+            schema
+        })
+```
+
 La documentación es más orientada a usar la base de los servicios, pero la lista de métodos disponibles para poder hacer operaciones con los datos es muy extensa, que la pueden ver en el siguiente archivo que revisaremos en detalle desde la sesión 2.
 
 https://github.com/directus/directus/blob/main/api/src/services/items.ts
