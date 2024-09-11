@@ -24,3 +24,7 @@ yarn add ajv
 ## Generador de JSON schema
 https://transform.tools/json-to-json-schema
 
+## Integración de JSON schema en OpenAI
+
+https://platform.openai.com/docs/guides/structured-outputs/introduction
+
