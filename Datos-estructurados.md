@@ -15,5 +15,7 @@ https://ajv.js.org/guide/getting-started.html
 yarn add ajv
 ```
 
+
+## Generador de JSON schema
 https://transform.tools/json-to-json-schema
 
