@@ -1,3 +1,8 @@
+## Ejemplos de JSON Schema
+
+https://json-schema.org/learn/miscellaneous-examples#regular-expression-pattern
+
+
 ## Extracción de JSON
 
 https://www.npmjs.com/package/log-parsed-json
