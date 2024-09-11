@@ -1,4 +1,4 @@
-## Extracción de json
+## Extracción de JSON
 
 https://www.npmjs.com/package/log-parsed-json
 
@@ -7,7 +7,7 @@ yarn add log-parsed-json
 ```
 
 
-## Json schema validator
+## JSON schema validator
 
 https://ajv.js.org/guide/getting-started.html
 
