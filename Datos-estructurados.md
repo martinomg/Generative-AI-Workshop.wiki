@@ -7,10 +7,13 @@ yarn add log-parsed-json
 ```
 
 
-## Json schema
+## Json schema validator
 
 https://ajv.js.org/guide/getting-started.html
 
 ```bash
 yarn add ajv
 ```
+
+https://transform.tools/json-to-json-schema
+
